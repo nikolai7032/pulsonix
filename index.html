@@ -52,7 +52,7 @@ body{margin:0;font-family:"Segoe UI",Arial,sans-serif;background:var(--bg);color
   border:1px solid #6b5a1f;border-radius:5px;padding:2px 8px;}
 .verstag{display:inline-block;background:#213040;color:#7fd1b9;border-radius:10px;padding:2px 9px;
   font-size:11.5px;font-weight:700;letter-spacing:.03em;margin-left:4px;}
-#content{flex:1 1 auto;padding:30px 44px 100px;max-width:980px;}
+#content{flex:1 1 auto;min-width:0;padding:30px 44px 100px;max-width:980px;}
 .chapter{margin-bottom:10px;padding-top:6px;}
 .chapter h2{font-size:24px;color:#fff;border-bottom:2px solid var(--accent);padding-bottom:8px;margin-top:40px;}
 .chapter h3.sub2{font-size:19px;color:var(--accent2);margin-top:30px;}
@@ -79,14 +79,23 @@ header.titleblock .meta{color:var(--muted);font-size:13.5px;}
 #toplink{position:fixed;right:28px;bottom:24px;background:var(--accent);color:#07131f;font-weight:600;
   border-radius:22px;padding:10px 16px;text-decoration:none;box-shadow:0 4px 14px rgba(0,0,0,.4);font-size:13px;opacity:.92;}
 #toplink:hover{opacity:1;}
-@media (max-width:900px){
-  #sidebar{position:fixed;left:-360px;z-index:50;transition:left .2s;box-shadow:4px 0 20px rgba(0,0,0,.5);}
-  #sidebar.open{left:0;}
-  #content{padding:20px 18px 100px;}
-  #menuBtn{display:inline-block;}
-}
 #menuBtn{display:none;position:fixed;left:14px;top:14px;z-index:60;background:var(--accent);color:#07131f;
   border:none;border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;}
+@media (max-width:900px){
+  html,body{overflow-x:hidden;}
+  #sidebar{position:fixed;left:-360px;z-index:50;transition:left .2s;box-shadow:4px 0 20px rgba(0,0,0,.5);}
+  #sidebar.open{left:0;}
+  #content{padding:20px 18px 100px;font-size:17px;line-height:1.65;}
+  #menuBtn{display:inline-block;}
+  header.titleblock h1{font-size:26px;}
+  header.titleblock .meta{font-size:15px;}
+  .chapter h2{font-size:22px;}
+  .chapter h3.sub2{font-size:18px;}
+  .chapter h4.sub3{font-size:16.5px;}
+  .chapter p,.chapter li,.chapter td,.chapter th{font-size:17px;}
+  table{font-size:15px;}
+  .keycell{font-size:1.1em;}
+}
 @media print{ #sidebar,#menuBtn,#toplink,.backbar{display:none!important;} #content{max-width:none;} }
 html[data-lang="lv"] .i18n-ru{display:none;}
 html:not([data-lang="lv"]) .i18n-lv{display:none;}
@@ -102,7 +111,7 @@ html:not([data-lang="lv"]) .i18n-lv{display:none;}
 <div class="layout">
   <nav id="sidebar">
     <h1><span class="i18n-ru">Pulsonix 14 — справочник</span><span class="i18n-lv">Pulsonix 14 — rokasgrāmata</span></h1>
-    <div class="subtitle"><span class="i18n-ru">Исчерпывающий справочник</span><span class="i18n-lv">Izsmeļoša rokasgrāmata</span> · <span class="verstag">v0.0.12 от 22.11.2026</span></div>
+    <div class="subtitle"><span class="i18n-ru">Исчерпывающий справочник</span><span class="i18n-lv">Izsmeļoša rokasgrāmata</span> · <span class="verstag">v0.0.15 от 29.11.2026</span></div>
     <div class="langswitch">
       <button type="button" id="langBtnRu">RU</button>
       <button type="button" id="langBtnLv">LV</button>
@@ -328,8 +337,18 @@ html:not([data-lang="lv"]) .i18n-lv{display:none;}
 <li class="toc-l2"><a href="#b-ar-free" data-target="b-ar-free"><span class="i18n-ru">20.3. Бесплатные автотрассировщики</span><span class="i18n-lv">20.3. Bezmaksas automātiskie trasētāji</span></a></li>
 </ul>
 </details>
+<details class="chap-toggle" data-chap="b-drc-codes">
+<summary class="toc-l1 "><a href="#b-drc-codes" data-target="b-drc-codes">22. Ошибки DRC — PCB: коды</a></summary>
+<ul class="chap-children">
+</ul>
+</details>
+<details class="chap-toggle" data-chap="b-erc-codes">
+<summary class="toc-l1 "><a href="#b-erc-codes" data-target="b-erc-codes">23. Ошибки ERC — схема: проверки</a></summary>
+<ul class="chap-children">
+</ul>
+</details>
 <details class="chap-toggle" data-chap="b-about">
-<summary class="toc-l1 "><a href="#b-about" data-target="b-about"><span class="i18n-ru">21. Об этом справочнике</span><span class="i18n-lv">21. Par šo rokasgrāmatu</span></a></summary>
+<summary class="toc-l1 "><a href="#b-about" data-target="b-about">24. Об этом справочнике</a></summary>
 <ul class="chap-children">
 </ul>
 </details>
@@ -338,7 +357,7 @@ html:not([data-lang="lv"]) .i18n-lv{display:none;}
   <main id="content">
     <header class="titleblock">
       <h1><span class="i18n-ru">Справочник по Pulsonix 14 Corporate</span><span class="i18n-lv">Pulsonix 14 Corporate rokasgrāmata</span></h1>
-      <div class="meta"><span class="i18n-ru">Объединяет общее руководство по работе в Pulsonix 14 Corporate с практическими разборами реальных рабочих ситуаций (перенос схемы из OrCAD, библиотеки, PCB). Названия команд и меню — на английском, как в программе; описания — на русском. Автор — см. главу 21.</span><span class="i18n-lv">Apvieno vispārējo Pulsonix 14 Corporate lietošanas rokasgrāmatu ar praktisku reālu darba situāciju analīzi (shēmas pārnešana no OrCAD, bibliotēkas, PCB). Komandu un izvēlnes nosaukumi — angliski, tāpat kā programmā; apraksti — attiecīgajā valodā. Autors — sk. 21. nodaļu.</span> <span class="verstag">v0.0.12 от 22.11.2026</span></div>
+      <div class="meta"><span class="i18n-ru">Объединяет общее руководство по работе в Pulsonix 14 Corporate с практическими разборами реальных рабочих ситуаций (перенос схемы из OrCAD, библиотеки, PCB). Названия команд и меню — на английском, как в программе; описания — на русском. Автор — см. главу 21.</span><span class="i18n-lv">Apvieno vispārējo Pulsonix 14 Corporate lietošanas rokasgrāmatu ar praktisku reālu darba situāciju analīzi (shēmas pārnešana no OrCAD, bibliotēkas, PCB). Komandu un izvēlnes nosaukumi — angliski, tāpat kā programmā; apraksti — attiecīgajā valodā. Autors — sk. 21. nodaļu.</span> <span class="verstag">v0.0.15 от 29.11.2026</span></div>
     </header>
     <section class="chapter" data-part="A" id="1-назначение-и-область-применения">
 <h2><span class="i18n-ru">1. Назначение и область применения</span><span class="i18n-lv">1. Mērķis un pielietojuma joma</span></h2>
@@ -613,8 +632,58 @@ html:not([data-lang="lv"]) .i18n-lv{display:none;}
 </ul>
 <div class="note"><strong><span class="i18n-ru">Итоговая рекомендация для Pulsonix</span><span class="i18n-lv">Noslēguma ieteikums Pulsonix</span></strong><p><span class="i18n-ru">Если лицензия Advanced Autorouter недоступна — для простых плат вполне достаточно встроенного Base Autorouter. Для платы, где хочется попробовать именно бесплатный сторонний автотрассировщик вроде FreeRouting, — сначала нужно уточнить у техподдержки Pulsonix (или проверить в меню File → Export / File → Import в своей версии), поддерживается ли вообще экспорт/импорт файлов Specctra DSN/SES без платной опции Specctra-линка — без этого связка с FreeRouting технически не соберётся, несмотря на теоретическую совместимость форматов.</span><span class="i18n-lv">Ja Advanced Autorouter licence nav pieejama — vienkāršām platēm pilnīgi pietiek ar iebūvēto Base Autorouter. Platei, kurai gribas izmēģināt tieši bezmaksas trešās puses automātisko trasētāju, piemēram, FreeRouting, — vispirms jāprecizē Pulsonix tehniskajā atbalstā (vai pārbaudīt izvēlnē File → Export / File → Import savā versijā), vai vispār tiek atbalstīts Specctra DSN/SES failu eksports/imports bez maksas Specctra-linka opcijas — bez tā saikne ar FreeRouting tehniski nesastrādāsies, neskatoties uz teorētisko formātu saderību.</span></p></div>
 </section>
+<section class="chapter" data-part="B" id="b-drc-codes">
+<h2>22. Ошибки DRC — PCB: расшифровка коротких кодов</h2>
+<p>Pulsonix отображает маркер ошибки Design Rule Check на плате коротким кодом (например <code>B-Cm</code>, <code>P-SM</code>) прямо рядом с линией, соединяющей два конфликтующих объекта. Полный текст ошибки, требуемый и фактический зазор — в диалоге Properties выбранного маркера (клавиша <span class="keycell">I</span> или <span class="keycell">Alt+Enter</span>).</p>
+<div class="note"><strong>Как устроен код</strong><p>Код обычно складывается из сокращений двух конфликтующих типов объектов: <code>B</code> = Board, <code>Cm</code> = Component, <code>C</code> = Copper, <code>M</code> = Mounting Hole, <code>P</code> = Pad, <code>SM</code> = SMD Pad, <code>T</code> = Track, <code>V</code> = Via, <code>D</code> = Drill. Полное название читается как «Тип1 to Тип2 Error». У части ошибок есть ещё и числовая под-причина внутри того же кода (например «21 — Outside of Board» у B-Cm).</p></div>
+<div class="tbl-wrap"><table><tr><th>Код</th><th>Полное название</th><th><span class="i18n-ru">Статус</span><span class="i18n-lv">Statuss</span></th></tr>
+<tr><td><code>B-Cm</code></td><td>Board to Component Error</td><td>подтверждено на реальном маркере проекта (компонент/коннектор за контуром платы)</td></tr>
+<tr><td><code>B-C</code></td><td>Board to Copper Error (предположительно)</td><td>не подтверждено — точная фраза не найдена ни в одном официальном документе Pulsonix</td></tr>
+<tr><td><code>B-M</code></td><td>Board to Mounting Hole Error (предположительно)</td><td>не подтверждено</td></tr>
+<tr><td><code>B-P</code></td><td>Board to Pad Error</td><td>подтверждено на реальном маркере проекта (пад слишком близко к контуру платы)</td></tr>
+<tr><td><code>B-SM</code></td><td>Board to SMD Pad Error (предположительно)</td><td>не подтверждено</td></tr>
+<tr><td><code>Cm-Cm</code></td><td>Component to Component Error</td><td>подтверждено на реальном маркере проекта; термин также встречается в оглавлении официальных Pulsonix 4.5 Update Notes</td></tr>
+<tr><td><code>P-P</code></td><td>Pad to Pad Error</td><td>подтверждено официально — прямой пример из документации Pulsonix (Report Maker)</td></tr>
+<tr><td><code>P-SM</code></td><td>Pad to SMD Pad Error</td><td>подтверждено на реальном маркере проекта</td></tr>
+<tr><td><code>P-T</code></td><td>Pad to Track Error (предположительно)</td><td>не подтверждено</td></tr>
+<tr><td><code>SM-SM</code></td><td>SMD Pad to SMD Pad Error (предположительно)</td><td>не подтверждено</td></tr>
+<tr><td><code>SM-T</code></td><td>SMD Pad to Track Error (предположительно)</td><td>не подтверждено</td></tr>
+<tr><td><code>T-T</code></td><td>Track to Track Error (предположительно)</td><td>правдоподобно по аналогии, но сама пара T-T отдельно не подтверждена</td></tr>
+</table></div>
+<p><strong>Официальные страницы Pulsonix 14 по этой теме:</strong></p>
+<ul>
+<li><a href="https://pulsonix.com/docs/14.0/tools/idh_drc" rel="noopener" target="_blank">Design Rule Check</a></li>
+<li><a href="https://pulsonix.com/docs/14.0/view/idh_drc_errors_dockbar" rel="noopener" target="_blank">DRC Errors Browser</a></li>
+<li><a href="https://pulsonix.com/docs/14.0/Properties/idh_properties_error" rel="noopener" target="_blank">Properties — Error (PCB)</a></li>
+</ul>
+<div class="note"><strong>Таблица пополняется</strong><p>Строки со статусом «не подтверждено» добавлены по правдоподобной аналогии с уже подтверждёнными кодами, но не являются официально задокументированным фактом. При появлении реального маркера с таким кодом на плате (диалог Properties: Error) — статус обновляется.</p></div>
+<div class="backbar"><a class="backbtn" href="#toc"><span class="i18n-ru">▲ К меню</span><span class="i18n-lv">▲ Uz izvēlni</span></a> <a class="backbtn" href="#top"><span class="i18n-ru">Наверх</span><span class="i18n-lv">Uz augšu</span></a></div>
+</section>
+<section class="chapter" data-part="B" id="b-erc-codes">
+<h2>23. Ошибки ERC — схема: расшифровка проверок</h2>
+<p>В отличие от DRC, у ERC в Pulsonix нет единой системы двухбуквенных кодов — большинство проверок в официальной документации обозначены только полным названием. Короткие коды ниже помечены отдельно как неподтверждённые.</p>
+<div class="tbl-wrap"><table><tr><th>Код</th><th>Проверка</th><th>Что означает</th></tr>
+<tr><td><code>PN</code> (код не подтверждён официально)</td><td>Pin Not On A Net</td><td>вывод компонента не включён ни в одну цепь (не считая No Connect/Ancillary Pad/Mounting Hole)</td></tr>
+<tr><td><code>UN</code> (код не подтверждён официально)</td><td>Unfinished Net</td><td>в цепи меньше двух выводов компонентов — в т.ч. Ваш случай «Net RA0/RA1 is empty»</td></tr>
+<tr><td>—</td><td>Pin Type Rules</td><td>выводы в одной цепи должны быть допустимой парой типов (например, не Output ↔ Output)</td></tr>
+<tr><td>—</td><td>Busses</td><td>каждая цепь шины должна быть подключена к ней минимум дважды</td></tr>
+<tr><td>—</td><td>Hierarchy</td><td>выводы блока должны соответствовать портам блока, порты блока — быть подключены</td></tr>
+<tr><td>—</td><td>Unlabelled Nets</td><td>у каждой части именованной цепи должна быть видимая метка Net Name или сигнальная ссылка</td></tr>
+<tr><td>—</td><td>Unlabelled Net Pages</td><td>атрибут &lt;Net Pages&gt; должен быть показан на каждой странице, где есть эта цепь</td></tr>
+<tr><td>—</td><td>Bridged 2-Pin Components</td><td>оба вывода двухвыводного компонента на одной цепи — считается намеренным мостом, не ошибка</td></tr>
+<tr><td>—</td><td>Split Nets</td><td>цепь разбита на несвязанные подцепи</td></tr>
+<tr><td>—</td><td>Net On No Connect Pin</td><td>цепь подключена к выводу типа No Connect</td></tr>
+</table></div>
+<p><strong>Официальные страницы Pulsonix 14 по этой теме:</strong></p>
+<ul>
+<li><a href="https://pulsonix.com/docs/14.0/tools/idh_erc" rel="noopener" target="_blank">Electrical Rules Check</a></li>
+<li><a href="https://pulsonix.com/docs/14.0/view/idh_erc_errors_dockbar" rel="noopener" target="_blank">ERC Errors Bar</a></li>
+<li><a href="https://pulsonix.com/docs/14.0/Properties/idh_properties_scm_error" rel="noopener" target="_blank">Properties — Error (Schematic)</a></li>
+</ul>
+<div class="backbar"><a class="backbtn" href="#toc"><span class="i18n-ru">▲ К меню</span><span class="i18n-lv">▲ Uz izvēlni</span></a> <a class="backbtn" href="#top"><span class="i18n-ru">Наверх</span><span class="i18n-lv">Uz augšu</span></a></div>
+</section>
 <section class="chapter" data-part="B" id="b-about">
-<h2><span class="i18n-ru">21. Об этом справочнике</span><span class="i18n-lv">21. Par šo rokasgrāmatu</span></h2>
+<h2>24. Об этом справочнике</h2>
 <div class="note"><strong><span class="i18n-ru">Приложение не собирает персональные данные:</span><span class="i18n-lv">Lietotne nevāc personas datus:</span></strong><p><span class="i18n-ru">данные и настройки хранятся только на Вашем устройстве.</span><span class="i18n-lv">dati un iestatījumi tiek glabāti tikai Jūsu ierīcē.</span></p>
 <p><strong><span class="i18n-ru">Поддержка</span><span class="i18n-lv">Atbalsts</span></strong><br/>Nikolajs Levcuks<br/>supportkvant@telenet.lv</p></div>
 </section>
