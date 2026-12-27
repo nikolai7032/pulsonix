@@ -1,5 +1,5 @@
 https://nikolai7032.github.io/pulsonix/  
-https://www.vef-kvant.ru/
+https://nikolai7032.github.io/Motors/
 
 Pulsonix 14:  
 - попытка создать инструкцию для непрофессионалов, а иногда пользователям Pulsonix.
